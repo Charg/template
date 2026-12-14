@@ -280,6 +280,10 @@ check_lint() {
     grep -qx 'PYTHONPATH=' "${log}" || die "the dev shell sets PYTHONPATH: $(cat "${log}")"
   fi
 
+  # Gitignored files (tool output such as .playwright-mcp/) are not the repo's: lint skips them.
+  mkdir -p "${dest}/result-lint"
+  printf 'broken: [yaml\n' >"${dest}/result-lint/ignored.yaml"
+
   log "[${name}] just lint (in the rendered dev shell)"
   in_shell "${dest}" just lint || die "just lint failed: $(cat "${log}")"
   for flavour in "$@"; do
