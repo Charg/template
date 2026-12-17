@@ -11,20 +11,26 @@
       matchManagers: ["gomod"],
       matchUpdateTypes: ["patch"],
       groupName: "go dependencies (patch)",
+      // Renovate keeps the parentheses of groupName in branch names, and vendor-hash-apply.sh
+      // rejects branches outside ^renovate/[A-Za-z0-9._/-]+$. Every group here sets a plain slug.
+      groupSlug: "go-patch",
     },
     {
       // Minors stay manual: most Go modules are v0.x, where a minor is allowed to break the API.
       matchManagers: ["gomod"],
       matchUpdateTypes: ["minor"],
       groupName: "go dependencies (minor)",
+      groupSlug: "go-minor",
       automerge: false,
     },
     {
       // k8s.io/* and sigs.k8s.io/* release in lockstep against a Kubernetes minor; bumped one at a
-      // time they make incompatible go.mod graphs. After the groups above, so this groupName wins.
+      // time they make incompatible go.mod graphs. After the groups above, so this groupName wins;
+      // it sets groupSlug too, or the go-patch/go-minor slug above would still name the branch.
       matchManagers: ["gomod"],
       matchPackageNames: ["k8s.io/**", "sigs.k8s.io/**"],
       groupName: "kubernetes packages",
+      groupSlug: "kubernetes-packages",
       automerge: false,
     },
     {
@@ -33,6 +39,7 @@
       matchManagers: ["gomod"],
       matchDepTypes: ["golang", "toolchain"],
       groupName: "go toolchain",
+      groupSlug: "go-toolchain",
       automerge: false,
     },
   ],
